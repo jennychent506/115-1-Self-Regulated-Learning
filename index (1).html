@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 自主學習聖誕互評手帳牆</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fbf5ec;
+      --paper: #fffdf8;
+      --dot: #e2d5c4;
+      --pine: #366454;
+      --pine-soft: #e6f0ec;
+      --berry: #b34d4d;
+      --berry-soft: #faeaea;
+      --gold: #c99444;
+      --gold-soft: #fdf2dc;
+      --cocoa: #7b5a42;
+      --cocoa-soft: #f2e8de;
+      --slate: #4f7386;
+      --ink: #3a312a;
+      --muted: #7a6b60;
+      --border: #e5d8c8;
+      --shadow: 0 10px 26px rgba(96, 70, 50, 0.08);
+      --shadow-sm: 0 4px 12px rgba(96, 70, 50, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Iansui", "Klee One", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--ink);
+      background-color: var(--cream);
+      background-image: radial-gradient(var(--dot) 1.15px, transparent 1.15px);
+      background-size: 20px 20px;
+      min-height: 100vh;
+      line-height: 1.65;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .snowflake { position: absolute; top: -12px; color: rgba(255, 255, 255, 0.92); text-shadow: 0 0 4px rgba(173, 145, 118, 0.28); user-select: none; animation: snowFall linear infinite; }
+    @keyframes snowFall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.85; }
+      100% { transform: translateY(104vh) translateX(28px) rotate(180deg); opacity: 0; }
+    }
+
+    .fairy-lights { width: 100%; display: flex; justify-content: space-around; align-items: flex-start; padding: 0 10px; position: relative; z-index: 2; height: 28px; overflow: hidden; }
+    .fairy-lights::before { content: ""; position: absolute; top: 0; left: -10px; right: -10px; height: 10px; border-bottom: 2px solid #8a735e; border-radius: 0 0 50% 50%; }
+    .bulb { width: 9px; height: 13px; margin-top: 7px; border-radius: 45% 45% 55% 55%; animation: twinkle 2.8s ease-in-out infinite alternate; }
+    .bulb:nth-child(4n+1) { background: #f2c06b; box-shadow: 0 0 10px rgba(242, 192, 107, 0.8); animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #d46a6a; box-shadow: 0 0 10px rgba(212, 106, 106, 0.7); animation-delay: 0.7s; }
+    .bulb:nth-child(4n+3) { background: #74a98f; box-shadow: 0 0 10px rgba(116, 169, 143, 0.7); animation-delay: 1.4s; }
+    .bulb:nth-child(4n+4) { background: #fff4c8; box-shadow: 0 0 10px rgba(255, 244, 200, 0.9); animation-delay: 2.1s; }
+    @keyframes twinkle { from { opacity: 0.55; transform: scale(0.95); } to { opacity: 1; transform: scale(1.08); } }
+
+    .app-wrap { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 6px 16px 64px; }
+
+    .sync-banner { background: #fdecec; border: 1.5px solid #e2a4a4; color: #8c2d2d; border-radius: 14px; padding: 10px 14px; font-size: 0.9rem; margin-bottom: 14px; display: none; }
+    .sync-banner.show { display: block; }
+
+    .hero-card { background: var(--paper); border: 1.5px solid var(--border); border-radius: 26px; padding: 20px 22px 18px; box-shadow: var(--shadow); position: relative; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .hero-card::before { content: ""; position: absolute; top: -11px; left: 34px; width: 96px; height: 22px; background: repeating-linear-gradient(-45deg, rgba(179, 77, 77, 0.25), rgba(179, 77, 77, 0.25) 7px, rgba(255, 245, 232, 0.65) 7px, rgba(255, 245, 232, 0.65) 14px); border-radius: 3px; transform: rotate(-3deg); box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+    .hero-card::after { content: ""; position: absolute; top: -10px; right: 36px; width: 82px; height: 21px; background: repeating-linear-gradient(45deg, rgba(54, 100, 84, 0.23), rgba(54, 100, 84, 0.23) 6px, rgba(255, 250, 240, 0.68) 6px, rgba(255, 250, 240, 0.68) 12px); border-radius: 3px; transform: rotate(2.5deg); box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+    .hero-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .hero-title { margin: 0; font-size: clamp(1.38rem, 3.2vw, 1.95rem); color: var(--pine); letter-spacing: 0.03em; line-height: 1.25; }
+    .hero-subtitle { margin: 4px 0 0; font-size: 0.95rem; color: var(--muted); }
+    .hero-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .mini-chip-btn { font-family: inherit; font-size: 0.86rem; border: 1.5px solid var(--border); background: var(--cream); color: var(--cocoa); border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: transform 0.15s, background 0.15s; white-space: nowrap; }
+    .mini-chip-btn:hover { background: var(--cocoa-soft); transform: translateY(-1px); }
+
+    .nav-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .tab-btn { font-family: inherit; font-size: 1rem; font-weight: 600; padding: 13px 10px; border-radius: 18px 18px 14px 14px; border: 1.5px solid var(--border); background: rgba(255, 253, 248, 0.8); color: var(--muted); cursor: pointer; box-shadow: var(--shadow-sm); transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .tab-btn:hover { background: var(--paper); color: var(--pine); transform: translateY(-2px); }
+    .tab-btn.active[data-tab="form"] { background: var(--pine); border-color: var(--pine); color: #fffdf8; transform: translateY(-2px); }
+    .tab-btn.active[data-tab="wall"] { background: var(--berry); border-color: var(--berry); color: #fffdf8; transform: translateY(-2px); }
+    .tab-btn.active[data-tab="private"] { background: var(--cocoa); border-color: var(--cocoa); color: #fffdf8; transform: translateY(-2px); }
+
+    .tab-panel { display: none; animation: fadeUp 0.28s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .journal-card { background: var(--paper); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); position: relative; }
+
+    .progress-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--pine-soft); border: 1.5px dashed #9fc0b2; border-radius: 16px; padding: 10px 16px; margin-bottom: 18px; font-size: 0.94rem; color: var(--pine); flex-wrap: wrap; }
+    .progress-bar-wrap { flex: 1; min-width: 140px; height: 10px; background: rgba(255,255,255,0.85); border-radius: 999px; overflow: hidden; border: 1px solid #bfd5cb; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4b8a73, #d4a359); border-radius: 999px; transition: width 0.4s ease; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field-group.compact { margin-bottom: 0; }
+    .field-label { font-size: 1rem; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .field-hint { font-size: 0.84rem; color: var(--muted); font-weight: normal; }
+    select, input[type="text"], input[type="password"], textarea { font-family: inherit; font-size: 1rem; color: var(--ink); background: #fffefb; border: 1.5px solid #d9cab7; border-radius: 14px; padding: 11px 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; width: 100%; }
+    select:focus, input:focus, textarea:focus { border-color: var(--pine); box-shadow: 0 0 0 3px rgba(54, 100, 84, 0.14); }
+    textarea { resize: vertical; min-height: 92px; line-height: 1.6; }
+
+    .topic-input-box {
+      background: var(--gold-soft);
+      border: 1.5px solid #e7c88d;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .rubric-box { background: #fdf9f3; border: 1.5px dashed var(--border); border-radius: 18px; padding: 16px; margin-bottom: 18px; }
+    .rubric-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+    .rubric-title { font-size: 1.04rem; font-weight: 600; color: var(--pine); }
+    .live-avg-pill { background: var(--paper); border: 1.5px solid var(--gold); color: #8c621d; padding: 4px 12px; border-radius: 999px; font-size: 0.94rem; font-weight: 600; }
+    .score-row { padding: 11px 0; border-bottom: 1px dashed #e6dace; }
+    .score-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .score-row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .score-name { font-size: 1rem; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+    .score-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .score-val-badge { font-size: 0.92rem; font-weight: 600; color: var(--muted); min-width: 58px; text-align: right; }
+    .score-pills { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+    .score-pill { font-family: inherit; font-size: 0.96rem; height: 40px; border-radius: 12px; border: 1.5px solid #dfd3c5; background: #fffdf9; color: var(--ink); cursor: pointer; transition: all 0.14s ease; }
+    .score-pill:hover { border-color: var(--gold); background: var(--gold-soft); transform: translateY(-1px); }
+    .score-pill.selected { color: #fff; font-weight: 600; transform: scale(1.05); box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
+    .score-pill.selected[data-dim="content"] { background: var(--pine); border-color: var(--pine); }
+    .score-pill.selected[data-dim="structure"] { background: var(--berry); border-color: var(--berry); }
+    .score-pill.selected[data-dim="design"] { background: var(--gold); border-color: var(--gold); }
+    .score-pill.selected[data-dim="delivery"] { background: var(--slate); border-color: var(--slate); }
+
+    .comment-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
+    .comment-box { border-radius: 16px; padding: 14px; border: 1.5px solid var(--border); }
+    .comment-box.public { background: var(--pine-soft); border-color: #bfd6cc; }
+    .comment-box.private { background: var(--berry-soft); border-color: #e6c6c6; }
+
+    .primary-btn { font-family: inherit; font-size: 1.06rem; font-weight: 600; width: 100%; padding: 14px 20px; border: none; border-radius: 16px; background: linear-gradient(135deg, #b34d4d, #9f3f3f); color: #fffdf8; cursor: pointer; box-shadow: 0 6px 18px rgba(179, 77, 77, 0.28); transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s; }
+    .primary-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(179, 77, 77, 0.34); }
+    .primary-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .primary-btn.pine { background: linear-gradient(135deg, #366454, #2b5043); box-shadow: 0 6px 18px rgba(54, 100, 84, 0.26); }
+
+    .status-msg { margin-top: 12px; padding: 11px 14px; border-radius: 12px; font-size: 0.95rem; display: none; }
+    .status-msg.show { display: block; }
+    .status-msg.error { background: #fdecec; border: 1.5px solid #e2a4a4; color: #8c2d2d; }
+    .status-msg.success { background: #e8f5ee; border: 1.5px solid #96cbb0; color: #245740; }
+
+    .wall-toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+    .wall-search { flex: 1; min-width: 190px; }
+    .wall-sort { width: auto; min-width: 140px; }
+    .wall-stats-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .stat-pill { background: var(--paper); border: 1.5px solid var(--border); border-radius: 999px; padding: 6px 15px; font-size: 0.92rem; color: var(--cocoa); box-shadow: var(--shadow-sm); }
+    .stat-pill strong { color: var(--berry); font-size: 1.02rem; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 20px; align-items: stretch; }
+    .student-card { background: var(--paper); border: 1.5px solid var(--border); border-radius: 20px; padding: 20px 18px 16px; box-shadow: var(--shadow); position: relative; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; display: flex; flex-direction: column; justify-content: space-between; }
+    .student-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(96, 70, 50, 0.12); }
+    .washi-tape { position: absolute; top: -9px; left: 50%; width: 78px; height: 18px; border-radius: 2px; transform: translateX(-50%) rotate(-2deg); box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+    .student-card:nth-child(3n+1) .washi-tape { background: repeating-linear-gradient(-45deg, rgba(179,77,77,0.32), rgba(179,77,77,0.32) 6px, rgba(255,248,240,0.75) 6px, rgba(255,248,240,0.75) 12px); }
+    .student-card:nth-child(3n+2) .washi-tape { background: repeating-linear-gradient(45deg, rgba(54,100,84,0.3), rgba(54,100,84,0.3) 6px, rgba(255,248,240,0.75) 6px, rgba(255,248,240,0.75) 12px); transform: translateX(-50%) rotate(2.2deg); }
+    .student-card:nth-child(3n+3) .washi-tape { background: repeating-linear-gradient(90deg, rgba(201,148,68,0.35), rgba(201,148,68,0.35) 5px, rgba(255,248,240,0.78) 5px, rgba(255,248,240,0.78) 10px); transform: translateX(-50%) rotate(-1.2deg); }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .seat-badge { background: var(--cocoa-soft); color: var(--cocoa); border-radius: 10px; padding: 2px 9px; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-right: 6px; }
+    .student-name { font-size: 1.2rem; font-weight: 600; color: var(--ink); }
+    .overall-badge { background: var(--gold-soft); border: 1.5px solid #e7c88d; color: #875d16; border-radius: 12px; padding: 3px 9px; font-size: 0.96rem; font-weight: 600; white-space: nowrap; }
+    .card-topic { font-size: 0.93rem; color: var(--muted); margin: 4px 0 12px; min-height: 2.6em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    .bars-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+    .bar-row { display: grid; grid-template-columns: 64px 1fr 34px; align-items: center; gap: 8px; font-size: 0.86rem; }
+    .bar-row.lg { grid-template-columns: 78px 1fr 56px; font-size: 0.96rem; gap: 10px; }
+    .bar-track { height: 11px; background: #f0e6d9; border-radius: 999px; overflow: hidden; }
+    .bar-track.lg { height: 15px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+    .bar-fill.content { background: linear-gradient(90deg, #4b8570, #366454); }
+    .bar-fill.structure { background: linear-gradient(90deg, #cf7070, #b34d4d); }
+    .bar-fill.design { background: linear-gradient(90deg, #e0b061, #c99444); }
+    .bar-fill.delivery { background: linear-gradient(90deg, #7498ab, #4f7386); }
+    .bar-score { text-align: right; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 0.86rem; color: var(--muted); }
+    .card-open-hint { color: var(--pine); font-weight: 600; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(58, 44, 34, 0.45); backdrop-filter: blur(3px); z-index: 50; display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet { background: var(--paper); background-image: radial-gradient(var(--dot) 0.9px, transparent 0.9px); background-size: 18px 18px; border: 2px solid var(--border); border-radius: 24px; width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto; padding: 24px; box-shadow: 0 22px 48px rgba(45, 30, 18, 0.25); position: relative; animation: fadeUp 0.22s ease; }
+    .modal-close { position: sticky; top: 0; float: right; font-family: inherit; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--paper); color: var(--cocoa); font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .modal-close:hover { background: var(--berry-soft); color: var(--berry); }
+
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+    .sticky-note { background: #fff9ec; border: 1.5px solid #ead8b5; border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-sm); font-size: 0.95rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .sticky-note:nth-child(3n+1) { background: #fff9ec; border-color: #ebd6ae; transform: rotate(-0.6deg); }
+    .sticky-note:nth-child(3n+2) { background: #f1f7f3; border-color: #c8ded2; transform: rotate(0.6deg); }
+    .sticky-note:nth-child(3n+3) { background: #fdf3f3; border-color: #e8cfcf; transform: rotate(-0.3deg); }
+    .sticky-note.private-note { background: #fff5f5; border: 1.5px dashed #d79c9c; transform: none; }
+    .sticky-time { display: block; margin-top: 8px; font-size: 0.78rem; color: var(--muted); text-align: right; }
+
+    .envelope-card { max-width: 540px; margin: 0 auto; background: var(--paper); border: 2px solid #decbb8; border-radius: 24px; padding: 26px 24px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .envelope-stripe { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(-45deg, #b34d4d, #b34d4d 14px, #fffdf8 14px, #fffdf8 24px, #366454 24px, #366454 38px, #fffdf8 38px, #fffdf8 48px); }
+    .pw-wrap { position: relative; }
+    .pw-toggle { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: transparent; cursor: pointer; font-size: 1.15rem; color: var(--muted); padding: 4px; }
+
+    .report-sheet { background: var(--paper); border: 2px solid #d9c6b2; border-radius: 24px; padding: 28px 26px; box-shadow: var(--shadow); position: relative; }
+    .report-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-bottom: 16px; }
+    .report-header { border-bottom: 2px dashed var(--border); padding-bottom: 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .section-title { font-size: 1.08rem; font-weight: 600; color: var(--pine); margin: 22px 0 10px; display: flex; align-items: center; gap: 6px; }
+    .section-title.berry { color: var(--berry); }
+    .empty-state { text-align: center; padding: 36px 20px; color: var(--muted); background: rgba(255, 253, 248, 0.72); border: 1.5px dashed var(--border); border-radius: 18px; }
+
+    @media (max-width: 720px) {
+      .hero-card { flex-direction: column; align-items: flex-start; }
+      .hero-actions { width: 100%; justify-content: flex-end; }
+      .form-grid, .comment-grid { grid-template-columns: 1fr; }
+      .score-pills { grid-template-columns: repeat(5, 1fr); }
+      .nav-tabs { gap: 6px; }
+      .tab-btn { font-size: 0.9rem; padding: 11px 6px; }
+      .journal-card { padding: 16px; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .snow-layer, .fairy-lights, .sync-banner, .hero-card, .nav-tabs,
+      #tab-form, #tab-wall, #private-login-card, .report-actions,
+      .modal-backdrop, .no-print { display: none !important; }
+      #tab-private, #private-report-wrap { display: block !important; }
+      .app-wrap { max-width: 100%; padding: 0; }
+      .report-sheet { box-shadow: none; border: 1.5px solid #cbb8a2; padding: 20px; }
+      .sticky-note { break-inside: avoid; transform: none !important; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <div class="app-wrap">
+    <div class="sync-banner no-print" id="syncBanner"></div>
+
+    <header class="hero-card">
+      <div class="hero-left">
+        <svg width="56" height="64" viewBox="0 0 64 72" fill="none" aria-hidden="true" style="flex-shrink:0;">
+          <rect x="27" y="57" width="10" height="11" rx="2" fill="#8C6245"/>
+          <path d="M32 10L12 36H22L9 53H20L7 60H57L44 53H55L42 36H52L32 10Z" fill="#3B6E5C" stroke="#2D5245" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M18 33Q32 41 46 33" stroke="#E8B968" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M14 48Q32 57 50 48" stroke="#E8B968" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="24" cy="30" r="3" fill="#D46A6A"/>
+          <circle cx="38" cy="39" r="3.2" fill="#F2C86B"/>
+          <circle cx="22" cy="48" r="3" fill="#FFF3D4"/>
+          <circle cx="43" cy="52" r="2.8" fill="#D46A6A"/>
+          <path d="M32 2L34.4 7.5L40.3 8.1L35.8 12L37.1 17.8L32 14.7L26.9 17.8L28.2 12L23.7 8.1L29.6 7.5L32 2Z" fill="#EBB44A" stroke="#C58E2E" stroke-width="1.3" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1 class="hero-title">自主學習聖誕互評手帳牆</h1>
+          <p class="hero-subtitle">寫下溫暖的建議，點亮彼此一學期的努力 ✦ 內容・架構・簡報・台風</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M22 20L15 8M18 13L11 14M20 16L24 10" stroke="#7A5236" stroke-width="3" stroke-linecap="round"/>
+          <path d="M42 20L49 8M46 13L53 14M44 16L40 10" stroke="#7A5236" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="17" cy="27" rx="7" ry="4" transform="rotate(-25 17 27)" fill="#B5825E"/>
+          <ellipse cx="47" cy="27" rx="7" ry="4" transform="rotate(25 47 27)" fill="#B5825E"/>
+          <ellipse cx="32" cy="36" rx="18" ry="16" fill="#C4926D" stroke="#7E563B" stroke-width="2"/>
+          <ellipse cx="32" cy="42" rx="11" ry="8" fill="#F2DEC9"/>
+          <circle cx="24" cy="33" r="2.3" fill="#3A2B22"/>
+          <circle cx="40" cy="33" r="2.3" fill="#3A2B22"/>
+          <circle cx="24.8" cy="32.2" r="0.7" fill="#fff"/>
+          <circle cx="40.8" cy="32.2" r="0.7" fill="#fff"/>
+          <circle cx="32" cy="39" r="4.2" fill="#C24B4B"/>
+          <circle cx="30.8" cy="37.8" r="1.2" fill="#FFD3D3"/>
+          <path d="M29 45Q32 48 35 45" stroke="#7E563B" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="20" y="49" width="24" height="7" rx="3.5" fill="#B34D4D"/>
+          <rect x="36" y="53" width="7" height="10" rx="2" fill="#9E3E3E"/>
+        </svg>
+        <button class="mini-chip-btn" id="toggleSnowBtn" type="button">❄️ 雪花：開</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs no-print" role="tablist">
+      <button class="tab-btn active" data-tab="form" type="button">✍️ 填寫互評</button>
+      <button class="tab-btn" data-tab="wall" type="button">🎄 公開互動牆</button>
+      <button class="tab-btn" data-tab="private" type="button">💌 我的專屬回饋</button>
+    </nav>
+
+    <section class="tab-panel active" id="tab-form">
+      <div class="journal-card">
+        <div class="progress-strip">
+          <span id="reviewProgressText">🎄 先選上方的「我是（評分者）」就能記錄評分進度</span>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="reviewProgressFill"></div></div>
+          <span id="reviewProgressRatio" style="font-size:0.86rem;">0 / 37</span>
+        </div>
+
+        <form id="reviewForm" novalidate>
+          <div class="form-grid">
+            <div class="field-group compact">
+              <label class="field-label" for="reviewerSelect">🎅 我是（評分者）<span class="field-hint">僅供老師後台核對，網頁匿名</span></label>
+              <select id="reviewerSelect" required><option value="">請選擇你的座號姓名</option></select>
+            </div>
+            <div class="field-group compact">
+              <label class="field-label" for="targetSelect">🎁 要評分的報告同學<span class="field-hint">自動標記已評過 ✓</span></label>
+              <select id="targetSelect" required><option value="">請先選擇報告同學</option></select>
+            </div>
+          </div>
+
+          <div class="topic-input-box">
+            <label class="field-label" for="reportTopicInput" style="color:#6b4b15; margin-bottom:6px;">
+              📌 報告主題（請輸入這位同學的報告題目）
+            </label>
+            <input type="text" id="reportTopicInput" placeholder="例如：手沖咖啡的水溫與風味變因實驗" required />
+          </div>
+
+          <div class="rubric-box">
+            <div class="rubric-header">
+              <span class="rubric-title">⭐ 量化評分（每項 1～10 分）</span>
+              <span class="live-avg-pill" id="liveAvgBadge">目前平均：-- 分</span>
+            </div>
+            <div id="rubricRows">
+              <div class="score-row">
+                <div class="score-row-top">
+                  <span class="score-name"><span class="score-dot" style="background:#366454;"></span>內容深度</span>
+                  <span class="score-val-badge" id="badge-content">未評分</span>
+                </div>
+                <div class="score-pills">
+                  <button type="button" class="score-pill" data-dim="content" data-val="1">1</button>
+                  <button type="button" class="score-pill" data-dim="content" data-val="2">2</button>
+                  <button type="button" class="score-pill" data-dim="content" data-val="3">3</button>
+                  <button type="button" class="score-pill" data-dim="content" data-val="4">4</button>
+                  <button type="button" class="score-pill" data-dim="content" data-val="5">5</button>
+                  <button type="button" class="score-pill" data-dim="content" data-val="6">6</button>
+                  <button type="button" class="score-pill" data-dim="content" data-val="7">7</button>
+                  <button type="button" class="score-pill" data-dim="content" data-val="8">8</button>
+                  <button type="button" class="score-pill" data-dim="content" data-val="9">9</button>
+                  <button type="button" class="score-pill" data-dim="content" data-val="10">10</button>
+                </div>
+              </div>
+              <div class="score-row">
+                <div class="score-row-top">
+                  <span class="score-name"><span class="score-dot" style="background:#b34d4d;"></span>報告架構</span>
+                  <span class="score-val-badge" id="badge-structure">未評分</span>
+                </div>
+                <div class="score-pills">
+                  <button type="button" class="score-pill" data-dim="structure" data-val="1">1</button>
+                  <button type="button" class="score-pill" data-dim="structure" data-val="2">2</button>
+                  <button type="button" class="score-pill" data-dim="structure" data-val="3">3</button>
+                  <button type="button" class="score-pill" data-dim="structure" data-val="4">4</button>
+                  <button type="button" class="score-pill" data-dim="structure" data-val="5">5</button>
+                  <button type="button" class="score-pill" data-dim="structure" data-val="6">6</button>
+                  <button type="button" class="score-pill" data-dim="structure" data-val="7">7</button>
+                  <button type="button" class="score-pill" data-dim="structure" data-val="8">8</button>
+                  <button type="button" class="score-pill" data-dim="structure" data-val="9">9</button>
+                  <button type="button" class="score-pill" data-dim="structure" data-val="10">10</button>
+                </div>
+              </div>
+              <div class="score-row">
+                <div class="score-row-top">
+                  <span class="score-name"><span class="score-dot" style="background:#c99444;"></span>簡報設計</span>
+                  <span class="score-val-badge" id="badge-design">未評分</span>
+                </div>
+                <div class="score-pills">
+                  <button type="button" class="score-pill" data-dim="design" data-val="1">1</button>
+                  <button type="button" class="score-pill" data-dim="design" data-val="2">2</button>
+                  <button type="button" class="score-pill" data-dim="design" data-val="3">3</button>
+                  <button type="button" class="score-pill" data-dim="design" data-val="4">4</button>
+                  <button type="button" class="score-pill" data-dim="design" data-val="5">5</button>
+                  <button type="button" class="score-pill" data-dim="design" data-val="6">6</button>
+                  <button type="button" class="score-pill" data-dim="design" data-val="7">7</button>
+                  <button type="button" class="score-pill" data-dim="design" data-val="8">8</button>
+                  <button type="button" class="score-pill" data-dim="design" data-val="9">9</button>
+                  <button type="button" class="score-pill" data-dim="design" data-val="10">10</button>
+                </div>
+              </div>
+              <div class="score-row">
+                <div class="score-row-top">
+                  <span class="score-name"><span class="score-dot" style="background:#4f7386;"></span>口語台風</span>
+                  <span class="score-val-badge" id="badge-delivery">未評分</span>
+                </div>
+                <div class="score-pills">
+                  <button type="button" class="score-pill" data-dim="delivery" data-val="1">1</button>
+                  <button type="button" class="score-pill" data-dim="delivery" data-val="2">2</button>
+                  <button type="button" class="score-pill" data-dim="delivery" data-val="3">3</button>
+                  <button type="button" class="score-pill" data-dim="delivery" data-val="4">4</button>
+                  <button type="button" class="score-pill" data-dim="delivery" data-val="5">5</button>
+                  <button type="button" class="score-pill" data-dim="delivery" data-val="6">6</button>
+                  <button type="button" class="score-pill" data-dim="delivery" data-val="7">7</button>
+                  <button type="button" class="score-pill" data-dim="delivery" data-val="8">8</button>
+                  <button type="button" class="score-pill" data-dim="delivery" data-val="9">9</button>
+                  <button type="button" class="score-pill" data-dim="delivery" data-val="10">10</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comment-grid">
+            <div class="comment-box public">
+              <label class="field-label" for="publicComment" style="color:var(--pine); margin-bottom:6px;">🌟 公開鼓勵與建議（必填）</label>
+              <div class="field-hint" style="margin-bottom:8px;">會以「匿名便利貼」出現在公開互動牆上，大家都能一起看！</div>
+              <textarea id="publicComment" placeholder="例如：你的研究動機很吸引人，實驗對照圖一目了然，聽完很想試試看！" required></textarea>
+            </div>
+            <div class="comment-box private">
+              <label class="field-label" for="privateComment" style="color:var(--berry); margin-bottom:6px;">🔒 私下小建議（選填）</label>
+              <div class="field-hint" style="margin-bottom:8px;">只有報告同學本人輸入「學號」才能看到，保持匿名與友善喔。</div>
+              <textarea id="privateComment" placeholder="例如：第 4 頁字稍微小了一點，如果放寬行距會更好閱讀，結尾語速很穩！"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn" id="submitBtn">✨ 送出聖誕互評與祝福</button>
+          <div class="status-msg" id="formStatus"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-wall">
+      <div class="wall-toolbar">
+        <input type="text" class="wall-search" id="wallSearchInput" placeholder="🔍 搜尋座號、姓名或報告題目..." />
+        <select class="wall-sort" id="wallSortSelect">
+          <option value="seat">依座號排序</option>
+          <option value="avg">依總平均高到低</option>
+          <option value="count">依回饋數多到少</option>
+        </select>
+        <button class="mini-chip-btn" id="refreshWallBtn" type="button" style="padding:10px 14px;">🔄 重新整理</button>
+      </div>
+      <div class="wall-stats-bar" id="wallStatsBar"></div>
+      <div class="cards-grid" id="cardsGrid"><div class="empty-state">正在同步聖誕互評手帳牆...</div></div>
+    </section>
+
+    <section class="tab-panel" id="tab-private">
+      <div class="envelope-card" id="private-login-card">
+        <div class="envelope-stripe"></div>
+        <div style="text-align:center; margin:6px 0 18px;">
+          <div style="font-size:2.3rem; line-height:1.2;">💌</div>
+          <h2 style="margin:6px 0 4px; color:var(--cocoa); font-size:1.38rem;">開啟我的專屬回饋信</h2>
+          <p style="margin:0; font-size:0.93rem; color:var(--muted);">輸入座號與學號驗證後，即可查看你的平均分數、公開鼓勵與<strong>匿名私下建議</strong></p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="privateSeatSelect">1. 選擇我的座號與姓名</label>
+          <select id="privateSeatSelect"><option value="">請選擇你的座號姓名</option></select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="privateIdInput">2. 輸入我的學號（密碼）</label>
+          <div class="pw-wrap">
+            <input type="password" id="privateIdInput" placeholder="請輸入學號" autocomplete="off" />
+            <button type="button" class="pw-toggle" id="togglePwBtn" title="顯示或隱藏學號">👁️</button>
+          </div>
+        </div>
+
+        <button type="button" class="primary-btn pine" id="unlockPrivateBtn">🎁 解鎖查看我的回饋</button>
+        <div class="status-msg" id="privateStatus"></div>
+      </div>
+
+      <div id="private-report-wrap" style="display:none;">
+        <div class="report-actions no-print">
+          <button type="button" class="mini-chip-btn" id="printReportBtn" style="padding:9px 15px; background:var(--pine-soft); color:var(--pine); border-color:#a5c7b8;">🖨️ 列印／另存 PDF（學習歷程用）</button>
+          <button type="button" class="mini-chip-btn" id="logoutPrivateBtn" style="padding:9px 15px;">🔒 登出／換人查詢</button>
+        </div>
+        <div class="report-sheet" id="privateReportContent"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop no-print" id="detailModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="關閉">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycby6v-R-6KU0bR8G4UUjLVqqUM3HFJkZ0c_-eqBupWmBRXgds4Qg8RyH7rmGjVxiK4GM/exec';
+
+    const FALLBACK_ROSTER = [
+      { seat: '01', name: '沈星佑', topic: '' },
+      { seat: '02', name: '張予瓅', topic: '' },
+      { seat: '03', name: '張智翔', topic: '' },
+      { seat: '04', name: '莊睿承', topic: '' },
+      { seat: '05', name: '許鈞源', topic: '' },
+      { seat: '06', name: '陳牧捷', topic: '' },
+      { seat: '07', name: '陳品任', topic: '' },
+      { seat: '08', name: '陳奕忻', topic: '' },
+      { seat: '09', name: '陳弈舟', topic: '' },
+      { seat: '10', name: '陳瑞麟', topic: '' },
+      { seat: '11', name: '黃柏睿', topic: '' },
+      { seat: '12', name: '楊岳錡', topic: '' },
+      { seat: '13', name: '葉奇泓', topic: '' },
+      { seat: '14', name: '蔡承軒', topic: '' },
+      { seat: '15', name: '鍾睿生', topic: '' },
+      { seat: '16', name: '于季民', topic: '' },
+      { seat: '17', name: '宋姵萮', topic: '' },
+      { seat: '18', name: '李芷萱', topic: '' },
+      { seat: '19', name: '周旻潔', topic: '' },
+      { seat: '20', name: '林妤澄', topic: '' },
+      { seat: '21', name: '姜沛辰', topic: '' },
+      { seat: '22', name: '洪翊真', topic: '' },
+      { seat: '23', name: '洪歆媛', topic: '' },
+      { seat: '24', name: '徐羽岑', topic: '' },
+      { seat: '25', name: '張巧霖', topic: '' },
+      { seat: '26', name: '梁瑞紗', topic: '' },
+      { seat: '27', name: '郭芊豆', topic: '' },
+      { seat: '28', name: '陳俐庭', topic: '' },
+      { seat: '29', name: '陳思裴', topic: '' },
+      { seat: '30', name: '陳紫瑜', topic: '' },
+      { seat: '31', name: '陳澄慧', topic: '' },
+      { seat: '32', name: '黃柔叡', topic: '' },
+      { seat: '33', name: '楊又瑄', topic: '' },
+      { seat: '34', name: '詹予緹', topic: '' },
+      { seat: '35', name: '劉千卉', topic: '' },
+      { seat: '36', name: '劉彥姍', topic: '' },
+      { seat: '37', name: '劉紫綾', topic: '' },
+      { seat: '38', name: '賴睿嫻', topic: '' }
+    ];
+
+    const SCORE_ITEMS = [
+      { key: 'content', label: '內容深度', barClass: 'content' },
+      { key: 'structure', label: '報告架構', barClass: 'structure' },
+      { key: 'design', label: '簡報設計', barClass: 'design' },
+      { key: 'delivery', label: '口語台風', barClass: 'delivery' }
+    ];
+
+    const state = {
+      roster: FALLBACK_ROSTER.slice(),
+      cards: [],
+      totalReviews: 0,
+      updatedAt: '',
+      scores: { content: null, structure: null, design: null, delivery: null },
+      snowOn: true
+    };
+
+    function safeStorageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    function safeStorageSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+    function escapeHtml(str) {
+      return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function normalizeSeat(s) {
+      const t = String(s || '').trim().replace(/^'/, '');
+      return /^\d+$/.test(t) ? String(parseInt(t, 10)) : t;
+    }
+
+    function getReviewedMap(reviewerSeat) {
+      if (!reviewerSeat) return [];
+      const raw = safeStorageGet('xmas_peer_reviewed_' + normalizeSeat(reviewerSeat));
+      try { return raw ? JSON.parse(raw) : []; } catch (e) { return []; }
+    }
+    function markReviewed(reviewerSeat, targetSeat) {
+      const key = 'xmas_peer_reviewed_' + normalizeSeat(reviewerSeat);
+      const list = getReviewedMap(reviewerSeat);
+      const tKey = normalizeSeat(targetSeat);
+      if (list.indexOf(tKey) === -1) list.push(tKey);
+      safeStorageSet(key, JSON.stringify(list));
+    }
+
+    function buildSnow() {
+      const layer = document.getElementById('snowLayer');
+      layer.innerHTML = '';
+      if (!state.snowOn) return;
+      const glyphs = ['❄', '•', '✦', '•', '❅'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('span');
+        el.className = 'snowflake';
+        el.textContent = glyphs[i % glyphs.length];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (9 + Math.random() * 10) + 'px';
+        el.style.animationDuration = (9 + Math.random() * 12) + 's';
+        el.style.animationDelay = (-Math.random() * 14) + 's';
+        layer.appendChild(el);
+      }
+    }
+
+    function updateLiveAverage() {
+      const vals = Object.values(state.scores).filter(v => v !== null);
+      const badge = document.getElementById('liveAvgBadge');
+      if (!vals.length) { badge.textContent = '目前平均：-- 分'; return; }
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      badge.textContent = `目前平均：${(Math.round(avg * 10) / 10).toFixed(1)} 分`;
+    }
+
+    function resetScores() {
+      SCORE_ITEMS.forEach(item => {
+        state.scores[item.key] = null;
+        document.getElementById('badge-' + item.key).textContent = '未評分';
+      });
+      document.querySelectorAll('.score-pill.selected').forEach(b => b.classList.remove('selected'));
+      updateLiveAverage();
+    }
+
+    function populateDropdowns() {
+      const revSel = document.getElementById('reviewerSelect');
+      const privSel = document.getElementById('privateSeatSelect');
+      const prevRev = revSel.value || safeStorageGet('xmas_last_reviewer_seat') || '';
+      const prevPriv = privSel.value || '';
+
+      const baseOpts = state.roster.map(s => `<option value="${escapeHtml(s.seat)}">${escapeHtml(s.seat)} ${escapeHtml(s.name)}</option>`).join('');
+      revSel.innerHTML = '<option value="">請選擇你的座號姓名</option>' + baseOpts;
+      privSel.innerHTML = '<option value="">請選擇你的座號姓名</option>' + baseOpts;
+
+      if (prevRev && state.roster.some(s => s.seat === prevRev)) revSel.value = prevRev;
+      if (prevPriv && state.roster.some(s => s.seat === prevPriv)) privSel.value = prevPriv;
+
+      updateTargetDropdown();
+      updateProgressStrip();
+    }
+
+    function updateTargetDropdown() {
+      const revSeat = document.getElementById('reviewerSelect').value;
+      const targetSel = document.getElementById('targetSelect');
+      const prevTarget = targetSel.value;
+      const reviewed = getReviewedMap(revSeat);
+
+      const opts = state.roster
+        .filter(s => !revSeat || normalizeSeat(s.seat) !== normalizeSeat(revSeat))
+        .map(s => {
+          const done = revSeat && reviewed.indexOf(normalizeSeat(s.seat)) !== -1;
+          return `<option value="${escapeHtml(s.seat)}">${done ? '✓ ' : ''}${escapeHtml(s.seat)} ${escapeHtml(s.name)}${done ? '（已評過）' : ''}</option>`;
+        }).join('');
+
+      targetSel.innerHTML = '<option value="">請選擇要評分的報告同學</option>' + opts;
+      if (prevTarget && normalizeSeat(prevTarget) !== normalizeSeat(revSeat)) targetSel.value = prevTarget;
+      prefillTopicIfKnown();
+    }
+
+    function prefillTopicIfKnown() {
+      const seat = document.getElementById('targetSelect').value;
+      const input = document.getElementById('reportTopicInput');
+      const found = state.roster.find(s => s.seat === seat);
+      if (found && found.topic && found.topic !== '自主學習成果分享') {
+        input.value = found.topic;
+      } else {
+        input.value = '';
+      }
+    }
+
+    function updateProgressStrip() {
+      const revSeat = document.getElementById('reviewerSelect').value;
+      const totalTargets = Math.max(0, state.roster.length - (revSeat ? 1 : 0));
+      const reviewed = revSeat ? getReviewedMap(revSeat).filter(k => k !== normalizeSeat(revSeat)) : [];
+      const count = Math.min(reviewed.length, totalTargets);
+      const pct = totalTargets ? Math.round((count / totalTargets) * 100) : 0;
+
+      document.getElementById('reviewProgressText').innerHTML = revSeat
+        ? `🎄 你在此裝置已評過 <strong>${count}</strong> 位同學（評完免重整，直接選下一位即可）`
+        : '🎄 先選上方的「我是（評分者）」就能記錄評分進度';
+      document.getElementById('reviewProgressFill').style.width = pct + '%';
+      document.getElementById('reviewProgressRatio').textContent = `${count} / ${totalTargets}`;
+    }
+
+    async function loadPublicData() {
+      const banner = document.getElementById('syncBanner');
+      const grid = document.getElementById('cardsGrid');
+      try {
+        const res = await fetch(`${GAS_URL}?action=getPublicData&t=${Date.now()}`, { redirect: 'follow' });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error(data && data.error ? data.error : '資料格式異常');
+
+        banner.classList.remove('show');
+        if (data.roster && data.roster.length > 0) state.roster = data.roster;
+        state.cards = data.cards || [];
+        state.totalReviews = data.totalReviews || 0;
+        state.updatedAt = data.updatedAt || '';
+
+        populateDropdowns();
+        renderWall();
+      } catch (err) {
+        banner.textContent = '⚠️ 尚未連上試算表（' + err.message + '）。請確認 GAS 部署權限為「所有人」，且試算表分頁名稱為「名單」。';
+        banner.classList.add('show');
+        grid.innerHTML = `<div class="empty-state">⚠️ 讀取互動牆失敗：${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function renderBarsHtml(card, isLarge) {
+      const vals = {
+        content: card.avgContent || 0,
+        structure: card.avgStructure || 0,
+        design: card.avgDesign || 0,
+        delivery: card.avgDelivery || 0
+      };
+      return `<div class="bars-list">` + SCORE_ITEMS.map(item => {
+        const v = vals[item.key];
+        const pct = Math.min(100, Math.max(0, (v / 10) * 100));
+        const labelText = card.count > 0 ? (isLarge ? `${v.toFixed(1)} / 10` : v.toFixed(1)) : '--';
+        return `
+          <div class="bar-row ${isLarge ? 'lg' : ''}">
+            <span>${item.label}</span>
+            <div class="bar-track ${isLarge ? 'lg' : ''}">
+              <div class="bar-fill ${item.barClass}" style="width:${card.count > 0 ? pct : 0}%"></div>
+            </div>
+            <span class="bar-score">${labelText}</span>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function renderWall() {
+      const q = document.getElementById('wallSearchInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('wallSortSelect').value;
+
+      document.getElementById('wallStatsBar').innerHTML = `
+        <span class="stat-pill">🎅 報告人數：<strong>${state.cards.length}</strong> 位</span>
+        <span class="stat-pill">💌 累積互評：<strong>${state.totalReviews}</strong> 則</span>
+        <span class="stat-pill">🕒 最後更新：${escapeHtml(state.updatedAt || '--:--')}</span>
+      `;
+
+      let list = state.cards.filter(c => !q || (`${c.seat} ${c.name} ${c.topic}`).toLowerCase().includes(q));
+      list = list.slice().sort((a, b) => {
+        if (sortBy === 'avg') return b.overallAvg - a.overallAvg || b.count - a.count;
+        if (sortBy === 'count') return b.count - a.count || b.overallAvg - a.overallAvg;
+        const na = parseInt(normalizeSeat(a.seat), 10);
+        const nb = parseInt(normalizeSeat(b.seat), 10);
+        if (!isNaN(na) && !isNaN(nb)) return na - nb;
+        return String(a.seat).localeCompare(String(b.seat));
+      });
+
+      const grid = document.getElementById('cardsGrid');
+      if (!list.length) { grid.innerHTML = `<div class="empty-state">找不到符合搜尋條件的報告喔 🦌</div>`; return; }
+
+      grid.innerHTML = list.map(c => `
+        <article class="student-card" data-seat="${escapeHtml(c.seat)}" tabindex="0">
+          <div class="washi-tape"></div>
+          <div>
+            <div class="card-head">
+              <div>
+                <span class="seat-badge">${escapeHtml(c.seat)}</span>
+                <span class="student-name">${escapeHtml(c.name)}</span>
+              </div>
+              <span class="overall-badge">${c.count > 0 ? '★ ' + c.overallAvg.toFixed(1) : '尚無評分'}</span>
+            </div>
+            <div class="card-topic">${escapeHtml(c.topic || '自主學習成果分享')}</div>
+            ${renderBarsHtml(c, false)}
+          </div>
+          <div class="card-foot">
+            <span>💬 ${c.publicComments.length} 則公開留言（共 ${c.count} 評）</span>
+            <span class="card-open-hint">點我看留言 →</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openDetailModal(seat) {
+      const card = state.cards.find(c => c.seat === seat);
+      if (!card) return;
+      const notesHtml = card.publicComments.length
+        ? `<div class="notes-grid">` + card.publicComments.map(n => `
+            <div class="sticky-note">${escapeHtml(n.text)}<span class="sticky-time">匿名祝福・${escapeHtml(n.time)}</span></div>
+          `).join('') + `</div>`
+        : `<div class="empty-state">還沒有公開留言，快去「填寫互評」送上第一份聖誕鼓勵吧！🎄</div>`;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div style="padding-right:40px;">
+          <span class="seat-badge" style="font-size:0.92rem;">${escapeHtml(card.seat)} 號</span>
+          <h2 style="margin:6px 0 4px; font-size:1.55rem; color:var(--pine);">${escapeHtml(card.name)} 的報告回饋牆</h2>
+          <p style="margin:0 0 16px; color:var(--muted); font-size:1rem;">📌 ${escapeHtml(card.topic || '自主學習成果分享')}</p>
+        </div>
+        <div style="background:#fdf8f0; border:1.5px solid var(--border); border-radius:18px; padding:16px; margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+            <strong style="color:var(--cocoa);">📊 各項平均表現（滿分 10 分）</strong>
+            <span class="overall-badge" style="font-size:1rem;">總平均：${card.count > 0 ? card.overallAvg.toFixed(1) : '--'} ｜ 共 ${card.count} 位評分</span>
+          </div>
+          ${renderBarsHtml(card, true)}
+        </div>
+        <h3 style="margin:0 0 8px; color:var(--berry); font-size:1.1rem;">🌟 匿名公開鼓勵與建議（${card.publicComments.length}）</h3>
+        ${notesHtml}
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function showStatus(elId, type, msg) {
+      const el = document.getElementById(elId);
+      el.className = 'status-msg show ' + type;
+      el.textContent = msg;
+    }
+
+    async function handleReviewSubmit(e) {
+      e.preventDefault();
+      const reviewerSeat = document.getElementById('reviewerSelect').value;
+      const targetSeat = document.getElementById('targetSelect').value;
+      const reportTopic = document.getElementById('reportTopicInput').value.trim();
+      const publicComment = document.getElementById('publicComment').value.trim();
+      const privateComment = document.getElementById('privateComment').value.trim();
+
+      if (!reviewerSeat) return showStatus('formStatus', 'error', '請先選擇「我是（評分者）」。');
+      if (!targetSeat) return showStatus('formStatus', 'error', '請選擇要評分的「報告同學」。');
+      if (normalizeSeat(reviewerSeat) === normalizeSeat(targetSeat)) return showStatus('formStatus', 'error', '不能幫自己評分喔，請選擇其他報告同學！');
+      if (!reportTopic) return showStatus('formStatus', 'error', '請輸入這位同學的「報告主題」喔！');
+      if (Object.values(state.scores).some(v => v === null)) return showStatus('formStatus', 'error', '請點選四個項目的分數（每項 1～10 分）。');
+      if (!publicComment) return showStatus('formStatus', 'error', '請寫一則「公開鼓勵與建議」給同學喔！');
+
+      const revObj = state.roster.find(s => normalizeSeat(s.seat) === normalizeSeat(reviewerSeat));
+      const tarObj = state.roster.find(s => normalizeSeat(s.seat) === normalizeSeat(targetSeat));
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = '🎄 送出祝福中...';
+      document.getElementById('formStatus').className = 'status-msg';
+
+      try {
+        const payload = {
+          action: 'submitReview',
+          reviewerSeat,
+          reviewerName: revObj ? revObj.name : '',
+          targetSeat,
+          targetName: tarObj ? tarObj.name : '',
+          reportTopic,
+          content: state.scores.content,
+          structure: state.scores.structure,
+          design: state.scores.design,
+          delivery: state.scores.delivery,
+          publicComment,
+          privateComment
+        };
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
+        });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error(data && data.error ? data.error : '送出失敗');
+
+        safeStorageSet('xmas_last_reviewer_seat', reviewerSeat);
+        markReviewed(reviewerSeat, targetSeat);
+        document.getElementById('reportTopicInput').value = '';
+        document.getElementById('publicComment').value = '';
+        document.getElementById('privateComment').value = '';
+        document.getElementById('targetSelect').value = '';
+        resetScores();
+        showStatus('formStatus', 'success', '✅ ' + (data.message || '送出成功！') + ' 直接選下一位報告同學即可繼續評分。');
+        await loadPublicData();
+      } catch (err) {
+        showStatus('formStatus', 'error', '⚠️ 送出失敗：' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ 送出聖誕互評與祝福';
+      }
+    }
+
+    async function handleUnlockPrivate() {
+      const seat = document.getElementById('privateSeatSelect').value;
+      const studentId = document.getElementById('privateIdInput').value.trim();
+      if (!seat) return showStatus('privateStatus', 'error', '請先選擇你的座號與姓名。');
+      if (!studentId) return showStatus('privateStatus', 'error', '請輸入你的學號。');
+
+      const btn = document.getElementById('unlockPrivateBtn');
+      btn.disabled = true;
+      btn.textContent = '🔍 核對學號中...';
+      document.getElementById('privateStatus').className = 'status-msg';
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'getPrivateFeedback', seat, studentId }),
+          redirect: 'follow'
+        });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error(data && data.error ? data.error : '驗證失敗');
+
+        renderPrivateReport(data.data);
+        document.getElementById('private-login-card').style.display = 'none';
+        document.getElementById('private-report-wrap').style.display = 'block';
+        document.getElementById('privateIdInput').value = '';
+      } catch (err) {
+        showStatus('privateStatus', 'error', '⚠️ ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🎁 解鎖查看我的回饋';
+      }
+    }
+
+    function renderPrivateReport(info) {
+      const pubHtml = info.publicComments.length
+        ? `<div class="notes-grid">` + info.publicComments.map(n => `
+            <div class="sticky-note">${escapeHtml(n.text)}<span class="sticky-time">匿名・${escapeHtml(n.time)}</span></div>
+          `).join('') + `</div>`
+        : `<p style="color:var(--muted);">目前還沒有收到公開留言。</p>`;
+
+      const privHtml = info.privateComments.length
+        ? `<div class="notes-grid">` + info.privateComments.map(n => `
+            <div class="sticky-note private-note">${escapeHtml(n.text)}<span class="sticky-time">匿名私下建議・${escapeHtml(n.time)}</span></div>
+          `).join('') + `</div>`
+        : `<p style="color:var(--muted);">目前還沒有收到私下建議。</p>`;
+
+      document.getElementById('privateReportContent').innerHTML = `
+        <div class="report-header">
+          <div>
+            <span class="seat-badge" style="font-size:0.9rem;">${escapeHtml(info.seat)} 號</span>
+            <h2 style="margin:6px 0 4px; color:var(--pine); font-size:1.55rem;">${escapeHtml(info.name)} 的自主學習報告專屬回饋單</h2>
+            <div style="color:var(--muted); font-size:1rem;">📌 報告主題：${escapeHtml(info.topic || '自主學習成果分享')}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="overall-badge" style="font-size:1.15rem; padding:6px 14px;">總平均 ${info.count > 0 ? info.overallAvg.toFixed(1) : '--'} / 10</div>
+            <div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">共收到 ${info.count} 位同學回饋</div>
+          </div>
+        </div>
+        <div style="background:#fdf8f0; border:1.5px solid var(--border); border-radius:16px; padding:16px;">
+          <strong style="display:block; margin-bottom:10px; color:var(--cocoa);">📊 各項評分平均長條圖</strong>
+          ${renderBarsHtml(info, true)}
+        </div>
+        <div class="section-title">🌟 同學給我的公開鼓勵與建議（${info.publicComments.length}）</div>
+        ${pubHtml}
+        <div class="section-title berry">🔒 同學給我的私下建議（僅本人可見，${info.privateComments.length}）</div>
+        ${privHtml}
+        <div style="margin-top:24px; padding-top:12px; border-top:1.5px dashed var(--border); font-size:0.84rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <span>🎄 自主學習聖誕互評手帳牆（所有同學回饋皆已匿名處理）</span>
+          <span>列印日期：${new Date().toLocaleDateString('zh-TW')}</span>
+        </div>
+      `;
+    }
+
+    function initEvents() {
+      document.getElementById('rubricRows').addEventListener('click', (e) => {
+        const btn = e.target.closest('.score-pill');
+        if (!btn) return;
+        const dim = btn.dataset.dim;
+        const val = Number(btn.dataset.val);
+        state.scores[dim] = val;
+        document.querySelectorAll(`.score-pill[data-dim="${dim}"]`).forEach(b => {
+          b.classList.toggle('selected', Number(b.dataset.val) === val);
+        });
+        document.getElementById('badge-' + dim).textContent = `${val} / 10`;
+        updateLiveAverage();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+          if (tab === 'wall') loadPublicData();
+        });
+      });
+
+      document.getElementById('toggleSnowBtn').addEventListener('click', () => {
+        state.snowOn = !state.snowOn;
+        document.getElementById('toggleSnowBtn').textContent = state.snowOn ? '❄️ 雪花：開' : '❄️ 雪花：關';
+        buildSnow();
+      });
+
+      document.getElementById('reviewerSelect').addEventListener('change', (e) => {
+        safeStorageSet('xmas_last_reviewer_seat', e.target.value);
+        updateTargetDropdown();
+        updateProgressStrip();
+      });
+      document.getElementById('targetSelect').addEventListener('change', prefillTopicIfKnown);
+      document.getElementById('reviewForm').addEventListener('submit', handleReviewSubmit);
+
+      document.getElementById('wallSearchInput').addEventListener('input', renderWall);
+      document.getElementById('wallSortSelect').addEventListener('change', renderWall);
+      document.getElementById('refreshWallBtn').addEventListener('click', loadPublicData);
+
+      document.getElementById('cardsGrid').addEventListener('click', (e) => {
+        const card = e.target.closest('.student-card');
+        if (card) openDetailModal(card.dataset.seat);
+      });
+
+      const modal = document.getElementById('detailModal');
+      document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+      document.getElementById('togglePwBtn').addEventListener('click', () => {
+        const inp = document.getElementById('privateIdInput');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+      document.getElementById('unlockPrivateBtn').addEventListener('click', handleUnlockPrivate);
+      document.getElementById('privateIdInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleUnlockPrivate(); });
+      document.getElementById('printReportBtn').addEventListener('click', () => window.print());
+      document.getElementById('logoutPrivateBtn').addEventListener('click', () => {
+        document.getElementById('private-report-wrap').style.display = 'none';
+        document.getElementById('private-login-card').style.display = 'block';
+        document.getElementById('privateStatus').className = 'status-msg';
+      });
+    }
+
+    buildSnow();
+    populateDropdowns();
+    initEvents();
+    loadPublicData();
+  </script>
+</body>
+</html>
